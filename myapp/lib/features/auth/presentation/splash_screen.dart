@@ -46,10 +46,12 @@ class _SplashScreenState extends State<SplashScreen> {
                 color: AppColors.primaryBrand,
               ),
             )
-                .animate()
+                .animate(onPlay: (controller) => controller.repeat())
                 .fadeIn(duration: 800.ms)
                 .scale(delay: 200.ms, duration: 600.ms, curve: Curves.elasticOut)
-                .shimmer(delay: 1500.ms, duration: 1200.ms),
+                .rotate(delay: 200.ms, duration: 800.ms, begin: -0.5, end: 0)
+                .shimmer(delay: 1500.ms, duration: 1500.ms)
+                .shake(delay: 3000.ms, duration: 500.ms),
             
             const SizedBox(height: 24),
             
@@ -59,7 +61,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 fontWeight: FontWeight.bold,
                 letterSpacing: 1.2,
               ),
-            ).animate().fadeIn(delay: 1000.ms).moveY(begin: 20, end: 0),
+            ).animate().fadeIn(delay: 1200.ms, duration: 800.ms).moveY(begin: 30, end: 0, curve: Curves.easeOutQuad),
             
             const SizedBox(height: 8),
             
@@ -69,7 +71,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     color: AppColors.darkSecondaryText,
                     letterSpacing: 4,
                   ),
-            ).animate().fadeIn(delay: 1500.ms),
+            ).animate().fadeIn(delay: 1800.ms, duration: 800.ms).moveY(begin: 10, end: 0),
           ],
         ),
       ),

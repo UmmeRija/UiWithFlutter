@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 
@@ -152,7 +153,7 @@ class _SurahSelectorScreenState extends State<SurahSelectorScreen> {
               ),
               onTap: () {},
             ),
-          );
+          ).animate().fadeIn(delay: (index * 50).ms, duration: 400.ms).slideX(begin: 0.1, end: 0);
         },
       ),
     );

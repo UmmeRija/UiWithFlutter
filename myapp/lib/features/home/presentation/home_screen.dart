@@ -100,7 +100,7 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
-    ).animate().fadeIn().slideX(begin: -0.1, end: 0);
+    ).animate().fadeIn(duration: 800.ms).slideX(begin: -0.2, end: 0, curve: Curves.easeOutBack).shimmer(delay: 1500.ms, duration: 2000.ms);
   }
 
   Widget _buildQuickStartCard(BuildContext context) {
@@ -143,7 +143,7 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
       ),
-    ).animate().fadeIn(delay: 200.ms);
+    ).animate().fadeIn(delay: 300.ms, duration: 800.ms).slideX(begin: 0.2, end: 0, curve: Curves.easeOutBack);
   }
 
   Widget _buildProgressChart(BuildContext context, bool isDark) {
@@ -183,6 +183,6 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
       ),
-    ).animate().fadeIn(delay: 400.ms);
+    ).animate().fadeIn(delay: 600.ms, duration: 1000.ms).scale(begin: const Offset(0.9, 0.9), end: const Offset(1, 1), curve: Curves.easeOut);
   }
 }

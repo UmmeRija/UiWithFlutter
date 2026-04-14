@@ -67,7 +67,7 @@ class _RecitationScreenState extends State<RecitationScreen> {
                         "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ",
                         textAlign: TextAlign.center,
                         style: AppTheme.arabicStyle(fontSize: 42, isDark: isDark),
-                      ),
+                      ).animate().fadeIn(duration: 800.ms).scale(begin: const Offset(0.9, 0.9), end: const Offset(1, 1), curve: Curves.easeOutBack),
                     ),
                   ),
 
@@ -167,7 +167,19 @@ class _RecitationScreenState extends State<RecitationScreen> {
                 size: 40,
                 color: _isRecording ? Colors.red : AppColors.primaryBrand,
               ),
-            ).animate(target: _isRecording ? 1 : 0).scale(begin: const Offset(1, 1), end: const Offset(1.1, 1.1)),
+            )
+            .animate(
+              key: ValueKey(_isRecording),
+              onPlay: (controller) {
+                if (_isRecording) controller.repeat(reverse: true);
+              },
+            )
+            .scale(
+              begin: const Offset(1, 1), 
+              end: const Offset(1.08, 1.08), 
+              duration: 800.ms, 
+              curve: Curves.easeInOut,
+            ),
           ),
 
           if (!_isRecording)
